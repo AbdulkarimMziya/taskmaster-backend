@@ -23,7 +23,10 @@ router.put('/task/:id', function(req,res){
 
 // Request: Delete a task
 router.delete('/task/:id', function(req,res){
-    res.send({type: 'Delete'})
+    Task.findByIdAndDelete({_id:req.params.id})
+        .then(function(task){
+            res.send(task)
+        })
 })
 
 module.exports = router
