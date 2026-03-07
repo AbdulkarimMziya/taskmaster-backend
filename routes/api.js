@@ -4,7 +4,9 @@ const Task = require('../models/task')
 
 // Request: Get all Tasks
 router.get('/tasks', function(req,res){
-    res.send({type: 'Get All'})
+    Task.find({}).then(function(tasks){
+        res.send(tasks)
+    })
 })
 
 // Request: Post a task
