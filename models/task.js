@@ -6,7 +6,9 @@ const Schema = mongoose.Schema
 const TaskSchema = new Schema({
     title: {
         type: String,
-        requires: [true, "Task title is requires "]
+        requires: [true, "Task title is requires "],
+        trim: true,
+        minlength: [1, "Task title cannot be empty"]
     },
     isCompleted: {
         type: Boolean,
