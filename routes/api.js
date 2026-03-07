@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const Task = require('../models/task')
 
 // Request: Get all Tasks
 router.get('/tasks', function(req,res){
@@ -7,8 +8,12 @@ router.get('/tasks', function(req,res){
 })
 
 // Request: Post a task
-router.post('/task/:id', function(req,res){
-    res.send({type: 'Post'})
+router.post('/task/:id', function(req,res,next){
+    Task.create(req.body)
+        .then(function(task){
+            res.send(task)
+        })
+        .catch(next)
 })
 
 // Request: Put a task
