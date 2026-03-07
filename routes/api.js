@@ -18,7 +18,12 @@ router.post('/task/:id', function(req,res,next){
 
 // Request: Put a task
 router.put('/task/:id', function(req,res){
-    res.send({type: 'Put'})
+    Task.findByIdAndUpdate({_id:req.params.id})
+        .then(function(){
+            Task.findOne({_id:req.params.id}).then(function(task){
+                res.send(task)
+            })
+        })
 })
 
 // Request: Delete a task
