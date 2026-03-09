@@ -10,7 +10,7 @@ router.get('/tasks', function(req,res){
 })
 
 // Request: Post a task
-router.post('/task/:id', function(req,res,next){
+router.post('/task', function(req,res,next){
     Task.create(req.body)
         .then(function(task){
             res.send(task)
